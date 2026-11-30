@@ -130,24 +130,24 @@ const ColumnHeader = ({
   </div>
 );
 
-// AI-built games, best-looking first. Slugs not listed here follow in data order.
+// AI-built games: H5 games by looks first, then the non-H5 builds. Unlisted slugs follow in data order.
 const GAME_LOOK_ORDER = [
   "aqua-jam",
-  "glass-and-light",
   "color-block-rush",
   "lift-off",
-  "sushi-stampede",
   "pack-it-shut",
   "float-out",
   "paint-by-logic",
-  "planetation",
   "mix-jam",
   "pour-art",
-  "mosslight",
-  "sunset-circuit",
+  "glass-and-light",
+  "planetation",
   "paint-paws",
   "animal-park",
   "number-puzzle-blocks",
+  "sushi-stampede",
+  "mosslight",
+  "sunset-circuit",
   "pressureglass-taskkeel",
 ];
 const lookRank = (slug: string) => {
