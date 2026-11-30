@@ -130,34 +130,86 @@ const ColumnHeader = ({
   </div>
 );
 
+const TOTALITY_ORDER = ["rann-bhumi", "monster-mayhem", "rummy-3d", "mini-golf"];
+
+type GameRow = {
+  key: string;
+  to: string;
+  title: string;
+  kicker: string;
+  description: string;
+  tags: string[];
+  stat?: { label: string; value: string };
+  image?: string;
+  status?: string;
+};
+
+const studioRow = (p: (typeof projectsList)[number]): GameRow => ({
+  key: `game-${p.slug}`,
+  to: `/project/${p.slug}`,
+  title: p.title,
+  kicker: p.meta ? `${p.meta.genre} · ${p.meta.studio}` : p.subtitle,
+  description: p.description,
+  tags: p.tags,
+  stat: p.meta?.stat,
+  image: p.image,
+  status: p.meta?.status,
+});
+
+const isTotality = (p: (typeof projectsList)[number]) => (p.meta?.studio ?? "").startsWith("Totality");
+
+// AI-built games lead, then studio titles, then the earlier Totality work with Rann Bhumi first.
+export const gameRows: GameRow[] = [
+  ...aiProjects
+    .filter((p) => p.category === "Game")
+    .map((p) => ({
+      key: `ai-${p.slug}`,
+      to: `/ai/${p.slug}`,
+      title: p.title,
+      kicker: p.kicker,
+      description: p.description,
+      tags: p.tags,
+      stat: p.stat,
+      image: p.image,
+      status: p.status,
+    })),
+  ...projectsList.filter((p) => !isTotality(p)).map(studioRow),
+  ...projectsList
+    .filter(isTotality)
+    .sort((x, y) => TOTALITY_ORDER.indexOf(x.slug) - TOTALITY_ORDER.indexOf(y.slug))
+    .map(studioRow),
+];
+
+export const aiTools = aiProjects.filter((p) => p.category !== "Game");
+
 const GamesColumn = ({ expanded }: { expanded: boolean }) => {
-  const list = expanded ? projectsList : projectsList.slice(0, PREVIEW_COUNT);
+  const list = expanded ? gameRows : gameRows.slice(0, PREVIEW_COUNT);
   return (
     <div>
       <ColumnHeader
         icon={Gamepad2}
         title="Games"
-        sub="Shipped titles & studio prototypes · Unity, Roblox, H5"
-        count={projectsList.length}
+        sub="AI-built games first, then studio titles · H5, Unity, Roblox"
+        count={gameRows.length}
         accent="bg-primary/10 text-primary"
       />
       <div className="grid gap-4">
         {list.map((p, i) => (
           <motion.div
-            key={p.slug}
+            key={p.key}
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: Math.min(i, 5) * 0.06, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Link to={`/project/${p.slug}`} className="group block h-full">
+            <Link to={p.to} className="group block h-full">
               <Row
                 index={i}
                 title={p.title}
-                kicker={p.meta ? `${p.meta.genre} · ${p.meta.studio}` : p.subtitle}
+                kicker={p.kicker}
                 description={p.description}
                 tags={p.tags}
-                stat={p.meta?.stat}
+                stat={p.stat}
                 cover={
                   <>
                     {p.image && (
@@ -166,10 +218,10 @@ const GamesColumn = ({ expanded }: { expanded: boolean }) => {
                         alt={p.title}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                       />
                     )}
-                    {p.meta?.status && <StatusChip label={p.meta.status} />}
+                    {p.status && <StatusChip label={p.status} />}
                   </>
                 }
               />
@@ -183,27 +235,26 @@ const GamesColumn = ({ expanded }: { expanded: boolean }) => {
 
 const AI_FILTERS = [
   { key: "All", label: "All" },
-  { key: "Game", label: "Games" },
   { key: "Tool", label: "Tools" },
   { key: "Experiment", label: "Experiments" },
 ] as const;
 
 const AiColumn = ({ expanded }: { expanded: boolean }) => {
   const [filter, setFilter] = useState<(typeof AI_FILTERS)[number]["key"]>("All");
-  const filtered = filter === "All" ? aiProjects : aiProjects.filter((p) => p.category === filter);
+  const filtered = filter === "All" ? aiTools : aiTools.filter((p) => p.category === filter);
   const list = expanded ? filtered : filtered.slice(0, PREVIEW_COUNT);
   return (
     <div>
       <ColumnHeader
         icon={Bot}
-        title="AI Projects"
-        sub="Agent skills, MCP tooling & AI-built games"
-        count={aiProjects.length}
+        title="AI Tools"
+        sub="Agent skills, frameworks, MCP tooling & experiments"
+        count={aiTools.length}
         accent="bg-warning/10 text-warning"
       />
       <div className="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Filter AI projects">
         {AI_FILTERS.map((f) => {
-          const count = f.key === "All" ? aiProjects.length : aiProjects.filter((p) => p.category === f.key).length;
+          const count = f.key === "All" ? aiTools.length : aiTools.filter((p) => p.category === f.key).length;
           const active = filter === f.key;
           return (
             <button
@@ -265,7 +316,7 @@ const AiColumn = ({ expanded }: { expanded: boolean }) => {
 const DualShowcase = () => {
   const [track, setTrack] = useState<Track>("games");
   const [expanded, setExpanded] = useState(false);
-  const hiddenCount = Math.max(projectsList.length, aiProjects.length) - PREVIEW_COUNT;
+  const hiddenCount = Math.max(gameRows.length, aiTools.length) - PREVIEW_COUNT;
 
   return (
     <section className="py-24 relative">
@@ -282,8 +333,8 @@ const DualShowcase = () => {
             Two tracks. <span className="text-subtle-foreground">One craft.</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            The games I've shipped on the left, the AI tooling that now builds them on the right. Both
-            ranked by impact.
+            Games on the left, newest AI-built work first. The agent skills and tools that build them on
+            the right.
           </p>
         </motion.div>
 
@@ -306,7 +357,7 @@ const DualShowcase = () => {
                 />
               )}
               <span className="relative">
-              {t === "games" ? `GAMES · ${projectsList.length}` : `AI PROJECTS · ${aiProjects.length}`}
+              {t === "games" ? `GAMES · ${gameRows.length}` : `AI TOOLS · ${aiTools.length}`}
               </span>
             </button>
           ))}

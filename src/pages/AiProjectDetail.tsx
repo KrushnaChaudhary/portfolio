@@ -164,7 +164,7 @@ const AiProjectDetail = () => {
         <section className="pt-4">
           <div className="container px-6 max-w-6xl">
             <h2 className="font-display text-2xl font-bold mb-6">Watch</h2>
-            <div className={`grid gap-6 ${extraVideos.length > 1 ? "lg:grid-cols-2" : ""}`}>
+            <div className={`grid gap-6 ${extraVideos.length > 2 ? "grid-cols-2 lg:grid-cols-4" : extraVideos.length > 1 ? "lg:grid-cols-2" : ""}`}>
               {extraVideos.map((v) => (
                 <motion.figure
                   key={v.src}
@@ -175,7 +175,8 @@ const AiProjectDetail = () => {
                 >
                   <video
                     src={`${import.meta.env.BASE_URL}${v.src}`}
-                    poster={project.image}
+                    poster={`${import.meta.env.BASE_URL}${v.src.replace("videos/", "videos/posters/").replace(".mp4", ".webp")}`}
+                    aria-label={v.title}
                     controls
                     playsInline
                     preload="none"
