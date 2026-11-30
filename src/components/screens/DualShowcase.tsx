@@ -130,6 +130,31 @@ const ColumnHeader = ({
   </div>
 );
 
+// AI-built games, best-looking first. Slugs not listed here follow in data order.
+const GAME_LOOK_ORDER = [
+  "aqua-jam",
+  "glass-and-light",
+  "color-block-rush",
+  "lift-off",
+  "sushi-stampede",
+  "pack-it-shut",
+  "float-out",
+  "paint-by-logic",
+  "planetation",
+  "mix-jam",
+  "pour-art",
+  "mosslight",
+  "sunset-circuit",
+  "paint-paws",
+  "animal-park",
+  "number-puzzle-blocks",
+  "pressureglass-taskkeel",
+];
+const lookRank = (slug: string) => {
+  const i = GAME_LOOK_ORDER.indexOf(slug);
+  return i === -1 ? GAME_LOOK_ORDER.length : i;
+};
+
 const TOTALITY_ORDER = ["rann-bhumi", "monster-mayhem", "rummy-3d", "mini-golf"];
 
 type GameRow = {
@@ -162,6 +187,7 @@ const isTotality = (p: (typeof projectsList)[number]) => (p.meta?.studio ?? "").
 export const gameRows: GameRow[] = [
   ...aiProjects
     .filter((p) => p.category === "Game")
+    .sort((x, y) => lookRank(x.slug) - lookRank(y.slug))
     .map((p) => ({
       key: `ai-${p.slug}`,
       to: `/ai/${p.slug}`,
