@@ -95,7 +95,7 @@ const MainMenu = () => {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
               </span>
               <span className="text-xs text-muted-foreground">
-                Krushna Chaudhary · Unity Game Developer · AI-native workflow · Bangalore
+                Krushna Chaudhary · Unity Game Developer @ Kwalee · AI-native workflow · Bangalore
               </span>
             </motion.div>
 

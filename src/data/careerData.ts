@@ -11,8 +11,8 @@ export interface CareerQuest {
 
 export const careerData: CareerQuest[] = [
   {
-    id: "current-studio",
-    company: "Mobile Games Studio",
+    id: "kwalee",
+    company: "Kwalee",
     role: "Game Developer",
     location: "Bangalore, India",
     period: "Apr 2024 – Present",

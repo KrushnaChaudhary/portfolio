@@ -24,7 +24,7 @@ describe("LevelCard", () => {
           project={{
             ...baseProject,
             meta: {
-              studio: "Studio Title",
+              studio: "Kwalee",
               genre: "Puzzle",
               year: "2024",
               platforms: ["Android"],
@@ -38,7 +38,7 @@ describe("LevelCard", () => {
 
     expect(screen.getByText("Test Game")).toBeInTheDocument();
     expect(screen.getByText("Shipped")).toBeInTheDocument();
-    expect(screen.getByText("Puzzle · Studio Title")).toBeInTheDocument();
+    expect(screen.getByText("Puzzle · Kwalee")).toBeInTheDocument();
     expect(screen.getByText("2024")).toBeInTheDocument();
     expect(screen.getByText("Android")).toBeInTheDocument();
   });
