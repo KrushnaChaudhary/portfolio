@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowDown, Bot, Gamepad2, Linkedin, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, Bot, Gamepad2, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import { projectsList } from "@/data/projectsData";
 import { aiProjects } from "@/data/aiProjectsData";
 import { Aurora, Float, Magnetic, RevealWords, Tilt, useExitParallax } from "@/components/fx/Motion";
@@ -95,7 +95,7 @@ const MainMenu = () => {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
               </span>
               <span className="text-xs text-muted-foreground">
-                Krushna Chaudhary · Gameplay Programmer · Bangalore
+                Krushna Chaudhary · Unity Game Developer · AI-native workflow · Bangalore
               </span>
             </motion.div>
 
@@ -114,10 +114,9 @@ const MainMenu = () => {
             </h1>
 
             <motion.p {...fadeUp(0.75)} className="text-muted-foreground text-lg max-w-xl mb-8 leading-relaxed">
-              5+ years shipping mobile games in Unity, from hybrid-casual puzzlers to 5v5 multiplayer combat.
-              Now I design multi-agent workflows, MCP tools and agent skills that take a game from one prompt to
-              a playable build. I take games from idea to launch, 0 to 100, with full ownership, and have
-              shipped multiple games in the same sprint on target metrics.
+              5+ years shipping mobile games in Unity, taken from idea to launch with full ownership, including
+              multiple games shipped in the same sprint on target metrics. I also build the agent skills and
+              tools that get a game from one prompt to a playable build in days.
             </motion.p>
 
             <motion.div {...fadeUp(0.9)} className="flex flex-wrap gap-3 mb-10">
@@ -146,6 +145,17 @@ const MainMenu = () => {
                   className="inline-flex items-center px-3 py-3 rounded-xl border border-border-strong bg-surface-1/50 backdrop-blur text-muted-foreground hover:text-primary hover:border-primary transition-colors"
                 >
                   <Linkedin className="w-4 h-4" />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.4}>
+                <a
+                  href="https://github.com/KrushnaChaudhary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="inline-flex items-center px-3 py-3 rounded-xl border border-border-strong bg-surface-1/50 backdrop-blur text-muted-foreground hover:text-primary hover:border-primary transition-colors"
+                >
+                  <Github className="w-4 h-4" />
                 </a>
               </Magnetic>
             </motion.div>

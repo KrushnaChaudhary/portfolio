@@ -1,4 +1,4 @@
-import { LucideIcon, Gamepad2, Network, Wrench, Cpu, Palette, Zap } from "lucide-react";
+import { LucideIcon, Gamepad2, Network, Wrench, Cpu, Palette, Zap, Bot, Globe } from "lucide-react";
 import { Accent } from "@/lib/accents";
 
 export type SkillBranch = "engine" | "systems" | "tools";
@@ -35,6 +35,28 @@ export const skillTreeData: SkillNode[] = [
     accent: BRANCH_ACCENT.engine,
     blurb: "Primary engine on every Unity mobile title, plus solo Roblox Studio development.",
     relatedSlugs: ["rann-bhumi", "grid-filler", "mini-golf"],
+  },
+  {
+    id: "web-h5",
+    label: "Web / H5 Games",
+    branch: "engine",
+    tier: 2,
+    level: 4,
+    items: ["Three.js", "Phaser", "HTML5", "Single-file builds"],
+    icon: Globe,
+    accent: BRANCH_ACCENT.engine,
+    blurb: "Lightweight web builds for fast distribution tests, on a shared prototype framework.",
+  },
+  {
+    id: "ai-agents",
+    label: "AI-Native Workflow",
+    branch: "tools",
+    tier: 0,
+    level: 5,
+    items: ["Claude Code", "Cursor", "Codex", "MCP", "Multi-agent skills"],
+    icon: Bot,
+    accent: BRANCH_ACCENT.tools,
+    blurb: "Daily AI-assisted development, with lint gates and browser play-throughs keeping generated code maintainable.",
   },
   {
     id: "networking",

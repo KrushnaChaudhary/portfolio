@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Phone, Linkedin, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, Linkedin, Github, ArrowUpRight } from "lucide-react";
 
 const LINKS = [
   {
@@ -19,6 +19,13 @@ const LINKS = [
     label: "LinkedIn",
     value: "krushna-chaudhary",
     href: "https://www.linkedin.com/in/krushna-chaudhary/",
+    external: true,
+  },
+  {
+    icon: Github,
+    label: "GitHub",
+    value: "KrushnaChaudhary",
+    href: "https://github.com/KrushnaChaudhary",
     external: true,
   },
 ];
