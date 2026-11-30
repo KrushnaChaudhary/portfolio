@@ -34,7 +34,7 @@ const POINTS = [
   {
     icon: Clapperboard,
     title: "UA creatives and playable ads",
-    body: "Ad Studio records a frame-exact ad from the real game to match a proven one, then turns it into a playable ad in under 10 minutes.",
+    body: "Ad Studio finds a proven ad on Sensor Tower, records a frame-exact match from the real game, then turns it into a playable ad in under 10 minutes.",
     to: "/ai/ad-studio",
     cta: "Ad Studio",
   },

@@ -74,15 +74,15 @@ export const aiProjects: AiProject[] = [
     description:
       "Finds a proven competitor ad, measures it, then records a matching frame-exact ad from the real game, and a playable ad in under 10 minutes.",
     overview:
-      "Ad Studio makes user-acquisition video ads for an H5 game. It starts from proof: an ad that is already running well, found through market data or brought by the user. It listens to and measures that ad (length, hook, pace, captions and sound), profiles our game through an adapter, and records a frame-exact take of real gameplay that hits the same numbers.\n\nIt makes four kinds of ad: a clone of one proven ad, a remix with each change reasoned, a cinematic with a generated real-world opening that lands on the game's own first frame, and a bad-player ad using real moves only. A parity check and a fresh-eyes review run before the ad is shown. Every game keeps its own ads, references and store set in one dashboard.\n\nOnce a video ad is accepted, the same run turns it into a playable ad in under 10 minutes, exported for each ad network. The finished ads below were all made this way, for Jelly Stretch, Color Block Rush, Paint by Logic and Gift Stack.",
+      "Ad Studio makes user-acquisition video ads for an H5 game. It starts from proof: an ad that is already running well, found on Sensor Tower or brought by the user. It listens to and measures that ad (length, hook, pace, captions and sound), profiles our game through an adapter, and records a frame-exact take of real gameplay that hits the same numbers.\n\nIt makes four kinds of ad: a clone of one proven ad, a remix with each change reasoned, a cinematic with a generated real-world opening that lands on the game's own first frame, and a bad-player ad using real moves only. A parity check and a fresh-eyes review run before the ad is shown. Every game keeps its own ads, references and store set in one dashboard.\n\nOnce a video ad is accepted, the same run turns it into a playable ad in under 10 minutes, exported for each ad network. The finished ads below were all made this way, for Jelly Stretch, Color Block Rush, Paint by Logic and Gift Stack.",
     howItWorks: [
-      { title: "Scout", body: "Find the closest games and which of their ads keep running." },
+      { title: "Scout", body: "Find the closest games on Sensor Tower and which of their ads keep running, by impression share and days live." },
       { title: "Measure", body: "Read the reference ad: hook, pace, captions, camera and sound." },
       { title: "Record", body: "Play candidate levels off camera, keep the best, record it frame-exact." },
       { title: "Check", body: "Parity table against the reference, then an independent review." },
     ],
-    highlights: ["4 ad kinds: clone, remix, cinematic, bad player", "Playable ad from the finished video ad in under 10 minutes", "Playable exported for 11 ad networks, each checked against its rules", "Frame-exact 1080x1920 capture", "Parity check against the reference ad", "Subtitles, voice-over and end card from the game's own UI", "Store screenshots on request"],
-    stack: ["Claude Code", "Cursor", "Node.js", "FFmpeg", "Three.js"],
+    highlights: ["Proven ads scouted on Sensor Tower", "4 ad kinds: clone, remix, cinematic, bad player", "Playable ad from the finished video ad in under 10 minutes", "Playable exported for 11 ad networks, each checked against its rules", "Frame-exact 1080x1920 capture", "Parity check against the reference ad", "Subtitles, voice-over and end card from the game's own UI", "Store screenshots on request"],
+    stack: ["Claude Code", "Cursor", "Sensor Tower", "ComfyUI", "Node.js", "FFmpeg", "Three.js"],
     tags: ["Agent Skill", "UA Creatives", "Playable Ads"],
     status: "Prototype",
     year: "2026",
@@ -100,15 +100,15 @@ export const aiProjects: AiProject[] = [
     description:
       "Decodes a mobile game's APK into every level, the difficulty curve, mechanic reveals, ad pacing and A/B level sets.",
     overview:
-      "Level Decoder reads a mobile game's package (Unity, H5 web-wrapped, Godot or Flutter) and lays out its level design in a dashboard. It is static analysis only and never runs the game.\n\nInstead of playing 400 levels by hand, you get all of them in one view: the difficulty curve, the level where each new mechanic arrives, the first-time experience step by step, when ads start and how they are paced, and every A/B level set shipped inside the build. Versions can be compared to see which levels changed and whether they got harder or easier.",
+      "Level Decoder reads a mobile game's package (Unity, H5 web-wrapped, Godot or Flutter) and lays out its level design in a dashboard. It is static analysis only and never runs the game.\n\nInstead of playing 400 levels by hand, you get all of them in one view: the difficulty curve, the level where each new mechanic arrives, the first-time experience step by step, when ads start and how they are paced, and every A/B level set shipped inside the build. Versions can be compared to see which levels changed and whether they got harder or easier.\n\nIt also pulls Sensor Tower revenue and download estimates for the game, and writes custom breakdowns such as a full economy or monetisation teardown from the game's own files.",
     howItWorks: [
       { title: "Drop an APK", body: "APK, XAPK or APKS. Analysis runs locally and never executes the game." },
       { title: "Decode", body: "Unpack, read the game's files and rebuild every level." },
       { title: "Read", body: "Difficulty curve, mechanic reveals, boosters, features and ad pacing on one timeline." },
       { title: "Compare", body: "Diff two versions or A/B level sets level by level." },
     ],
-    highlights: ["400 levels decoded in the demo", "Under 1 minute from APK to dashboard", "Unity and H5 web-wrapped games", "Finds A/B level sets inside one build", "Version-to-version difficulty diff"],
-    stack: ["Claude Code", "Cursor", "Python"],
+    highlights: ["400 levels decoded in the demo", "Sensor Tower revenue and download estimates", "Under 1 minute from APK to dashboard", "Unity and H5 web-wrapped games", "Finds A/B level sets inside one build", "Version-to-version difficulty diff"],
+    stack: ["Claude Code", "Cursor", "Python", "Sensor Tower"],
     tags: ["Agent Skill", "Level Design", "Market Research"],
     status: "Prototype",
     year: "2026",
