@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 // How long to keep retrying for a hash target that has not mounted yet.
-// /arcade is lazy(), so navigating /arcade -> /#skills unmounts a Suspense
+// Detail pages are lazy(), so navigating /project/x -> /#skills unmounts a Suspense
 // boundary and the anchor is not in the DOM on this effect's first tick.
 const MAX_RETRY_FRAMES = 60; // ~1s at 60fps
 

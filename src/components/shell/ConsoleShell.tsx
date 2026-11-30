@@ -2,7 +2,6 @@ import { ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 import TopRail from "./TopRail";
 import SystemFooter from "./SystemFooter";
-import ArcadeResumeChip from "./ArcadeResumeChip";
 import { ScrollProgress } from "@/components/fx/Motion";
 
 const ConsoleShell = ({ children }: { children: ReactNode }) => {
@@ -13,7 +12,6 @@ const ConsoleShell = ({ children }: { children: ReactNode }) => {
         <TopRail />
         {children}
         <SystemFooter />
-        <ArcadeResumeChip />
       </div>
     </MotionConfig>
   );

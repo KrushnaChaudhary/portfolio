@@ -39,7 +39,7 @@ describe("ScrollManager", () => {
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: "instant" });
   });
 
-  // The regression that made every kiosk in the arcade land in the same place:
+  // The regression that made repeated links land in the same place:
   // navigating to /#skills used to force scrollTo(top:0) and ignore the hash.
   it("scrolls to the anchor when a hash is present, and not to top", () => {
     const el = mountAnchor("skills");
@@ -68,7 +68,7 @@ describe("ScrollManager", () => {
     expect(skills.scrollIntoView).not.toHaveBeenCalled();
   });
 
-  // /arcade is lazy(), so the target section is not in the DOM on the effect's
+  // Detail pages are lazy(), so the target section is not in the DOM on the effect's
   // first tick. The rAF retry has to bridge that gap.
   it("keeps retrying for an anchor that mounts a frame later", async () => {
     render(
