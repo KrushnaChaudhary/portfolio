@@ -184,7 +184,7 @@ const studioRow = (p: (typeof projectsList)[number]): GameRow => ({
 const isTotality = (p: (typeof projectsList)[number]) => (p.meta?.studio ?? "").startsWith("Totality");
 
 // AI-built games lead, then studio titles, then the earlier Totality work with Rann Bhumi first.
-export const gameRows: GameRow[] = [
+const baseGameRows: GameRow[] = [
   ...aiProjects
     .filter((p) => p.category === "Game")
     .sort((x, y) => lookRank(x.slug) - lookRank(y.slug))
@@ -204,6 +204,25 @@ export const gameRows: GameRow[] = [
     .filter(isTotality)
     .sort((x, y) => TOTALITY_ORDER.indexOf(x.slug) - TOTALITY_ORDER.indexOf(y.slug))
     .map(studioRow),
+];
+
+// The first ten rows, in this exact order; every other game follows in its group order.
+const TOP_TEN = [
+  "ai-aqua-jam",
+  "ai-color-block-rush",
+  "ai-lift-off",
+  "ai-pack-it-shut",
+  "ai-float-out",
+  "ai-paint-by-logic",
+  "game-puzzles-and-cats",
+  "ai-mix-jam",
+  "game-grid-filler",
+  "game-dominoes-logic",
+];
+
+export const gameRows: GameRow[] = [
+  ...TOP_TEN.flatMap((key) => baseGameRows.filter((r) => r.key === key)),
+  ...baseGameRows.filter((r) => !TOP_TEN.includes(r.key)),
 ];
 
 export const aiTools = aiProjects.filter((p) => p.category !== "Game");
