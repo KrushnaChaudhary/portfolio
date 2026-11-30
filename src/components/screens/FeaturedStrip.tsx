@@ -33,7 +33,7 @@ const ai = (slug: string, className: string): Tile => {
 
 // Bento of the most visually striking work, alternating games and AI builds.
 const TILES: Tile[] = [
-  ai("pressureglass-taskkeel", "md:col-span-4 md:row-span-2"),
+  ai("ad-studio", "md:col-span-4 md:row-span-2"),
   game("rann-bhumi", "md:col-span-2"),
   ai("break-my-game", "md:col-span-2 md:row-span-2"),
   game("monster-mayhem", "md:col-span-2"),

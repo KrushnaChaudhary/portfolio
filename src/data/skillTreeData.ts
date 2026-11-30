@@ -1,4 +1,4 @@
-import { LucideIcon, Gamepad2, Network, Wrench, Cpu, Palette, Zap } from "lucide-react";
+import { LucideIcon, Gamepad2, Network, Wrench, Cpu, Palette, Zap, Bot, Globe, Gauge, BarChart3 } from "lucide-react";
 import { Accent } from "@/lib/accents";
 
 export type SkillBranch = "engine" | "systems" | "tools";
@@ -37,6 +37,28 @@ export const skillTreeData: SkillNode[] = [
     relatedSlugs: ["rann-bhumi", "grid-filler", "mini-golf"],
   },
   {
+    id: "web-h5",
+    label: "Web / H5 Games",
+    branch: "engine",
+    tier: 2,
+    level: 4,
+    items: ["Three.js", "Phaser", "HTML5", "Single-file builds"],
+    icon: Globe,
+    accent: BRANCH_ACCENT.engine,
+    blurb: "Lightweight web builds for fast distribution tests, on a shared prototype framework.",
+  },
+  {
+    id: "ai-agents",
+    label: "AI-Native Workflow",
+    branch: "tools",
+    tier: 0,
+    level: 5,
+    items: ["Claude Code", "Cursor", "Codex", "MCP", "Multi-agent skills"],
+    icon: Bot,
+    accent: BRANCH_ACCENT.tools,
+    blurb: "Daily AI-assisted development, with lint gates and browser play-throughs keeping generated code maintainable.",
+  },
+  {
     id: "networking",
     label: "Networking",
     branch: "systems",
@@ -63,6 +85,32 @@ export const skillTreeData: SkillNode[] = [
     relatedSlugs: ["monster-mayhem", "rann-bhumi", "mini-golf"],
   },
   {
+    id: "performance",
+    label: "Performance & Profiling",
+    branch: "systems",
+    tier: 3,
+    level: 4,
+    items: ["Unity Profiler", "Batching", "Memory management", "Device quality tiers", "Frame-time monitoring"],
+    icon: Gauge,
+    accent: BRANCH_ACCENT.systems,
+    requires: ["game-engines"],
+    blurb: "Held 60 FPS on mid-range devices, and built a tool that sorts phones into low, mid and high quality tiers.",
+    relatedSlugs: ["rann-bhumi", "monster-mayhem"],
+  },
+  {
+    id: "liveops-data",
+    label: "LiveOps & Data",
+    branch: "systems",
+    tier: 4,
+    level: 4,
+    items: ["Remote config", "Analytics", "Shops & economy", "FTUE"],
+    icon: BarChart3,
+    accent: BRANCH_ACCENT.systems,
+    requires: ["core-systems"],
+    blurb: "Remote-configurable LiveOps data for content updates without a new build, plus analytics integration.",
+    relatedSlugs: ["puzzles-and-cats", "dominoes-logic", "looper"],
+  },
+  {
     id: "development",
     label: "Development",
     branch: "tools",
@@ -83,7 +131,7 @@ export const skillTreeData: SkillNode[] = [
     icon: Zap,
     accent: BRANCH_ACCENT.tools,
     requires: ["development"],
-    blurb: "Built an n8n build-distribution pipeline at Kwalee that cut release overhead by 30%.",
+    blurb: "Built an n8n build-distribution pipeline that cut release overhead by 30%.",
   },
   {
     id: "creative-tools",

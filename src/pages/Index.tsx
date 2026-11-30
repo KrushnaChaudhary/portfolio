@@ -1,6 +1,7 @@
 import ConsoleShell from "@/components/shell/ConsoleShell";
 import MainMenu from "@/components/screens/MainMenu";
 import FeaturedStrip from "@/components/screens/FeaturedStrip";
+import WhatIBring from "@/components/screens/WhatIBring";
 import DualShowcase from "@/components/screens/DualShowcase";
 import QuestLog from "@/components/screens/QuestLog";
 import SkillTree from "@/components/screens/SkillTree";
@@ -14,6 +15,8 @@ const Index = () => {
       </div>
 
       <FeaturedStrip />
+
+      <WhatIBring />
 
       <div id="work" className="scroll-mt-14">
         {/* Legacy anchors kept so old links still land on the work section */}

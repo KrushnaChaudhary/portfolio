@@ -150,7 +150,7 @@ const AiProjectDetail = () => {
                         i === active ? "border-primary opacity-100" : "border-transparent opacity-50 hover:opacity-80"
                       }`}
                     >
-                      <img src={g} alt="" className="w-full h-full object-cover object-top" />
+                      <img src={g} alt={`${project.title} screenshot ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
                     </button>
                   ))}
                 </div>
