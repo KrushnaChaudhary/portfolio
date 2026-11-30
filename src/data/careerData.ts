@@ -11,16 +11,19 @@ export interface CareerQuest {
 
 export const careerData: CareerQuest[] = [
   {
-    id: "kwalee",
-    company: "Kwalee",
+    id: "current-studio",
+    company: "Mobile Games Studio",
     role: "Game Developer",
     location: "Bangalore, India",
     period: "Apr 2024 – Present",
     status: "active",
     summary:
-      "Architecting complete game prototypes every 2–3 weeks with full ownership of core gameplay, UI, SFX, and custom designer tools.",
+      "I take games from idea to launch, 0 to 100, with full ownership of core gameplay, UI, SFX and custom designer tools. I have shipped multiple games in the same sprint and hit the target metrics.",
     objectives: [
+      "Idea to launch, 0 to 100, with full ownership",
+      "Multiple games shipped in the same sprint, on target metrics",
       "Rapid prototyping cycles (2-3 weeks)",
+      "Built a shared H5 prototype framework with plug-in meta systems",
       "Built automated build distribution pipeline via n8n (30% reduction in overhead)",
       "Led Looper's Hyper-casual to Hybrid-casual transition",
       "Developed core meta-systems for Puzzles & Cats",

@@ -28,6 +28,17 @@ import sushiImg from "@/assets/ai/sushi-stampede-1.webp";
 import taskkeel1 from "@/assets/ai/taskkeel-1.webp";
 import taskkeel2 from "@/assets/ai/taskkeel-2.webp";
 import ueCrowdImg from "@/assets/ai/ue-crowd-1.webp";
+import levelDecoderImg from "@/assets/ai/level-decoder.webp";
+import adStudioImg from "@/assets/ai/ad-studio.webp";
+import adStudioPlayableImg from "@/assets/ai/ad-studio-playable.webp";
+import giftStackImg from "@/assets/ai/gift-stack.webp";
+import colorBlockRushImg from "@/assets/ai/color-block-rush.webp";
+import gameForgeImg from "@/assets/ai/game-forge.webp";
+import gameIdeasImg from "@/assets/ai/game-ideas.webp";
+import h5KitImg from "@/assets/ai/h5-kit.webp";
+import artDirectorImg from "@/assets/ai/art-director.webp";
+import uiReskinImg from "@/assets/ai/ui-reskin.webp";
+import h5FrameworkImg from "@/assets/ai/h5-framework.webp";
 
 export interface AiProject {
   slug: string;
@@ -146,6 +157,235 @@ export const aiProjects: AiProject[] = [
     ],
   },
   {
+    slug: "ad-studio",
+    category: "Tool",
+    title: "Ad Studio",
+    kicker: "Proven ad in, matching game ad out",
+    description:
+      "Finds a proven competitor ad, measures it, then records a frame-exact 1080x1920 ad from the real game that matches it.",
+    overview:
+      "Ad Studio makes user-acquisition video ads for an H5 game. It starts from proof: an ad that is already running well, found through market data or brought by the user. It listens to and measures that ad (length, hook, pace, captions and sound), profiles our game through an adapter, and records a frame-exact take of real gameplay that hits the same numbers.\n\nIt makes four kinds of ad: a clone of one proven ad, a remix with each change reasoned, a cinematic with a generated real-world opening that lands on the game's own first frame, and a bad-player ad using real moves only. A parity check and a fresh-eyes review run before the ad is shown. Every game keeps its own ads, references and store set in one dashboard.",
+    howItWorks: [
+      { title: "Scout", body: "Find the closest games and which of their ads keep running." },
+      { title: "Measure", body: "Read the reference ad: hook, pace, captions, camera and sound." },
+      { title: "Record", body: "Play candidate levels off camera, keep the best, record it frame-exact." },
+      { title: "Check", body: "Parity table against the reference, then an independent review." },
+    ],
+    highlights: ["4 ad kinds: clone, remix, cinematic, bad player", "Frame-exact 1080x1920 capture", "Parity check against the reference ad", "Subtitles, voice-over and end card from the game's own UI", "Store screenshots on request"],
+    stack: ["Claude Code", "Cursor", "Node.js", "FFmpeg", "Three.js"],
+    tags: ["Agent Skill", "UA Creatives", "Gameplay Capture"],
+    status: "Prototype",
+    year: "2026",
+    stat: { label: "Ad kinds", value: "4" },
+    image: adStudioImg,
+    gallery: [adStudioImg],
+    videos: [{ src: "videos/ad-studio.mp4", title: "Ad Studio walkthrough: from a proven ad to a matching game ad" }, { src: "videos/ad-studio-ad-jelly-stretch.mp4", title: "Finished ad: Jelly Stretch, with a generated real-world opening" }, { src: "videos/ad-studio-ad-paint-by-logic.mp4", title: "Finished ad: Paint by Logic gameplay ad" }, { src: "videos/ad-studio-ad-gift-stack.mp4", title: "Finished ad: Gift Stack gameplay ad" }],
+    links: [],
+  },
+  {
+    slug: "ad-studio-playables",
+    category: "Tool",
+    title: "Ad Studio Playables",
+    kicker: "Finished video ad in, playable ad out",
+    description:
+      "Turns an accepted video ad into a playable ad with the same level, opening and end card, exported for each ad network.",
+    overview:
+      "The playable side of Ad Studio. Once a video ad is accepted, one command builds a playable from the ad's own files: the same level, the same opening and the same end card, played instead of watched. It then exports a file for each ad network and checks every file against that network's published limits.\n\nIn the demo it takes about six minutes from the accepted ad to 11 network files. The checks run locally; each network's own test tool is still the final word.",
+    howItWorks: [
+      { title: "Tick the box", body: "Choose the video shapes and ask for a playable alongside the ad." },
+      { title: "Build", body: "The core file is built from the ad's level, opening and end card." },
+      { title: "Export", body: "One file per network, each checked against that network's rules." },
+      { title: "Review", body: "Contact sheets and gate results show what passes and what to look at." },
+    ],
+    highlights: ["About 6 minutes from ad to playable in the demo", "11 network exports", "Same level, opening and end card as the video ad", "Per-network rule checks"],
+    stack: ["Claude Code", "Cursor", "HTML5", "Node.js"],
+    tags: ["Agent Skill", "Playable Ads", "UA Creatives"],
+    status: "Prototype",
+    year: "2026",
+    stat: { label: "Network exports", value: "11" },
+    image: adStudioPlayableImg,
+    gallery: [adStudioPlayableImg],
+    videos: [{ src: "videos/ad-studio-playable.mp4", title: "Ad Studio turning a finished video ad into a playable ad" }],
+    links: [],
+  },
+  {
+    slug: "level-decoder",
+    category: "Tool",
+    title: "Level Decoder",
+    kicker: "Drop in an APK, read its level design",
+    description:
+      "Decodes a mobile game's APK into every level, the difficulty curve, mechanic reveals, ad pacing and A/B level sets.",
+    overview:
+      "Level Decoder reads a mobile game's package (Unity, H5 web-wrapped, Godot or Flutter) and lays out its level design in a dashboard. It is static analysis only and never runs the game.\n\nInstead of playing 400 levels by hand, you get all of them in one view: the difficulty curve, the level where each new mechanic arrives, the first-time experience step by step, when ads start and how they are paced, and every A/B level set shipped inside the build. Versions can be compared to see which levels changed and whether they got harder or easier.",
+    howItWorks: [
+      { title: "Drop an APK", body: "APK, XAPK or APKS. Analysis runs locally and never executes the game." },
+      { title: "Decode", body: "Unpack, read the game's files and rebuild every level." },
+      { title: "Read", body: "Difficulty curve, mechanic reveals, boosters, features and ad pacing on one timeline." },
+      { title: "Compare", body: "Diff two versions or A/B level sets level by level." },
+    ],
+    highlights: ["400 levels decoded in the demo", "Under 1 minute from APK to dashboard", "Unity and H5 web-wrapped games", "Finds A/B level sets inside one build", "Version-to-version difficulty diff"],
+    stack: ["Claude Code", "Cursor", "Python"],
+    tags: ["Agent Skill", "Level Design", "Market Research"],
+    status: "Prototype",
+    year: "2026",
+    stat: { label: "APK to dashboard", value: "<1 min" },
+    image: levelDecoderImg,
+    gallery: [levelDecoderImg],
+    videos: [{ src: "videos/level-decoder.mp4", title: "Level Decoder walkthrough: decoding 400 levels from a game's APK" }],
+    links: [],
+  },
+  {
+    slug: "h5-prototype-framework",
+    category: "Tool",
+    title: "H5 Prototype Framework",
+    kicker: "A working base for every new prototype",
+    description:
+      "A shared H5 game template with the full game flow and plug-in meta systems, so each prototype starts from a working base.",
+    overview:
+      "A framework we built so that a new H5 prototype starts with everything except its core mechanic already working. It ships the splash and home screens, saved level progress, level complete and level failed flows, settings with music, sound and haptics, hooks for ads and analytics, a debug menu and a universal level editor.\n\nA game-feel engine offers seven feels at three intensities, and every feature is built in the chosen feel. Meta systems plug in as modules: boosters, a reward progress bar, and event popups such as a spin wheel, win streak, daily puzzle, daily reward and leaderboard. Setup runs through the agent on the first message and removes everything the game does not use.",
+    howItWorks: [
+      { title: "Set up", body: "Pick 2D or 3D, game feel, intensity, UI style and modules; unused parts are removed." },
+      { title: "Build the mechanic", body: "Only the core loop is new; the flow around it already works." },
+      { title: "Plug in metas", body: "Boosters, reward bar and event popups are added as modules." },
+      { title: "Ship a build", body: "One command packs levels and art into a shareable build." },
+    ],
+    highlights: ["Full game flow out of the box", "7 game feels at 3 intensities", "Plug-in meta modules and event popups", "Ads and analytics hooks", "Universal level editor", "60 fps with a 30 fps fallback"],
+    stack: ["HTML5", "Three.js", "JavaScript"],
+    tags: ["Framework", "Meta Systems", "Rapid Prototyping"],
+    status: "Prototype",
+    year: "2026",
+    stat: { label: "Game feels", value: "7" },
+    image: h5FrameworkImg,
+    gallery: [h5FrameworkImg],
+    videos: [{ src: "videos/h5-framework.mp4", title: "The framework's built-in flow: home, tutorial, play, win, settings and fail" }, { src: "videos/color-block-rush.mp4", title: "Color Block Rush, a game built on the framework" }],
+    links: [],
+  },
+  {
+    slug: "game-forge",
+    category: "Tool",
+    title: "Game Forge",
+    kicker: "Approved concept to finished H5 game",
+    description:
+      "Builds a complete mobile H5 puzzle game from an approved concept, with the look measured from a mock and checked part by part.",
+    overview:
+      "Game Forge takes one approved concept to a finished, portrait, one-handed H5 puzzle game. The user approves a style frame before anything is built and plays a greybox before any art is made. The mock is painted over the engine's own blockout, and the look is measured out of that mock into a look kit, then checked part by part on two different boards.\n\nAfter that come levels with proven difficulty bands, game feel, sound, a logo, an automated play-through, a single-file build and docs.",
+    howItWorks: [
+      { title: "Style frame", body: "The look is agreed before anything is built." },
+      { title: "Rules and greybox", body: "Pure rules with a probe, then a playable greybox to try." },
+      { title: "Look kit", body: "Shading, shadows and backdrop measured from the mock and verified." },
+      { title: "Finish", body: "Levels, feel, sound, play-through verification and a single-file build." },
+    ],
+    highlights: ["Greybox before art", "Look measured from the mock, not eyeballed", "Difficulty bands proven per level", "Automated play-through verification", "Single-file build"],
+    stack: ["Claude Code", "Cursor", "Three.js", "Playwright"],
+    tags: ["Agent Skill", "Game Build", "Three.js"],
+    status: "Prototype",
+    year: "2026",
+    image: gameForgeImg,
+    gallery: [gameForgeImg],
+    videos: [{ src: "videos/game-forge.mp4", title: "Game Forge: look options compared on real boards, then the chosen look in game" }],
+    links: [],
+  },
+  {
+    slug: "game-ideas",
+    category: "Tool",
+    title: "Game Ideas",
+    kicker: "Mechanic-first concepts, proven before the pitch",
+    description:
+      "Generates puzzle game concepts, removes duplicates of the same core, and proves each finalist with a rules simulation before pitching it.",
+    overview:
+      "Game Ideas pitches new mobile H5 puzzle concepts, mechanic first. Twenty one-liners come from five generators, a script catches the same core hiding under different themes, and one critic ranks the rest head to head. A ledger of every past idea and a taste file keep rounds from repeating.\n\nEach finalist has to pass a short rules simulation showing real fail pressure, a difficulty curve and levels that last. Each is then pitched under a mock painted over a real mid-game board, and the chosen idea is handed to Game Forge.",
+    howItWorks: [
+      { title: "Generate", body: "20 one-liners from five generators, each with a core signature." },
+      { title: "Filter", body: "Duplicate cores removed, the rest ranked pairwise by a critic." },
+      { title: "Prove", body: "A rules simulation shows pressure, a curve and lasting levels." },
+      { title: "Pitch", body: "Each finalist shown under a mock of a real board state." },
+    ],
+    highlights: ["20 concepts per round", "Duplicate-core detection", "Simulation-proven finalists", "Mock painted over a real board", "Hands off to Game Forge"],
+    stack: ["Claude Code", "Cursor", "Node.js"],
+    tags: ["Agent Skill", "Game Design", "Ideation"],
+    status: "Prototype",
+    year: "2026",
+    stat: { label: "Concepts per round", value: "20" },
+    image: gameIdeasImg,
+    gallery: [gameIdeasImg],
+    videos: [{ src: "videos/game-ideas.mp4", title: "Game Ideas: a blockout, the mock painted over it, and pitched concept mocks" }],
+    links: [],
+  },
+  {
+    slug: "art-director",
+    category: "Tool",
+    title: "Art Director",
+    kicker: "One art bible for UI and gameplay",
+    description:
+      "Audits a game's screens and scene, builds an art bible with the user choosing each decision, then runs UI and gameplay artists against it.",
+    overview:
+      "Art Director handles art direction for hybrid-casual games, split into UI art and gameplay art that stay matched to one theme. It audits the game, then builds an art bible covering palette, shape language, materials, lighting, type, UI kit and scene, with the user choosing every decision from two or three visual options.\n\nTwo artist agents then work only from that bible, one on the UI layer and one on the gameplay scene, and a fresh-eyes critic scores captures against it and returns ordered fixes.",
+    howItWorks: [
+      { title: "Audit", body: "Score the current UI, scene and the seam between them." },
+      { title: "Art bible", body: "Every decision chosen from visual options and locked as tokens." },
+      { title: "Two artists", body: "A UI artist and a gameplay artist work from the same bible." },
+      { title: "Critic", body: "Independent review returns ship, fix or restart with ordered fixes." },
+    ],
+    highlights: ["UI and gameplay art kept on one theme", "User picks every decision from visual options", "Shared design tokens", "Independent art critic", "Rules drawn from a cited knowledge base"],
+    stack: ["Claude Code", "Cursor", "Three.js", "CSS"],
+    tags: ["Agent Skill", "Art Direction", "UI"],
+    status: "Prototype",
+    year: "2026",
+    image: artDirectorImg,
+    gallery: [artDirectorImg],
+    videos: [{ src: "videos/art-director.mp4", title: "Art Director: first mock to locked direction, and before and after the art pass" }],
+    links: [],
+  },
+  {
+    slug: "ui-reskin",
+    category: "Tool",
+    title: "UI Reskin",
+    kicker: "Event popups copied from mockup, reskinned to the game",
+    description:
+      "Copies an event popup's layout exactly from a shared mockup board, then reskins it to the game's own look with approved art.",
+    overview:
+      "UI Reskin adds event sub-mechanic UI to an H5 game: spin wheel, win streak, daily puzzle, daily reward, leaderboard and unlock popups. It copies position, size, anchors and text exactly from the shared mockup, then reskins each part to that game's look using generated art the user approves.\n\nThe finished popup is checked against its mockup, so the layout stays identical across games while the skin changes.",
+    howItWorks: [
+      { title: "Read the mockup", body: "Position, size, anchors and text taken from the board." },
+      { title: "Art queue", body: "Each part generated in the game's style and approved." },
+      { title: "Build", body: "The popup is assembled in the game." },
+      { title: "Check", body: "The result is compared against the mockup." },
+    ],
+    highlights: ["6 event popup types", "Layout copied exactly from the mockup", "Per-game reskin with approved art", "Automatic check against the mockup"],
+    stack: ["Claude Code", "Cursor", "HTML5", "CSS"],
+    tags: ["Agent Skill", "UI", "Live Events"],
+    status: "Prototype",
+    year: "2026",
+    stat: { label: "Popup types", value: "6" },
+    image: uiReskinImg,
+    gallery: [uiReskinImg],
+    links: [],
+  },
+  {
+    slug: "h5-kit",
+    category: "Tool",
+    title: "H5 Kit",
+    kicker: "Have we solved this before?",
+    description:
+      "A library of proven fixes and extracted subsystems from shipped H5 games, with an audit that checks a game for known bugs.",
+    overview:
+      "H5 Kit collects fixes that have already worked in shipped H5 games: stutter and animation speed, lost save progress, haptics that fire when switched off, GPU memory leaking between levels, and blurry or slow rendering on phones. It also holds extracted subsystems such as cheap soft shadows, object pooling and tweening.\n\nIt can audit a game for known bugs, find techniques shared across several games, and add a proven solution from one game back into the kit.",
+    howItWorks: [
+      { title: "Audit", body: "Scan a game for known bugs." },
+      { title: "Apply", body: "Drop in the proven fix or subsystem." },
+      { title: "Harvest", body: "Lift a working solution out of one game." },
+      { title: "Converge", body: "Find techniques shared across several games." },
+    ],
+    highlights: ["Audit for known bugs", "Fixes for frame pacing, saves, haptics and GPU leaks", "Blob shadows, pooling and tweening", "Solutions harvested from shipped games"],
+    stack: ["Claude Code", "Cursor", "Three.js", "Node.js"],
+    tags: ["Agent Skill", "Performance", "Reuse"],
+    status: "Prototype",
+    year: "2026",
+    image: h5KitImg,
+    gallery: [h5KitImg],
+    links: [],
+  },
+  {
     slug: "animal-park",
     category: "Game",
     title: "Animal Park",
@@ -153,11 +393,11 @@ export const aiProjects: AiProject[] = [
     description:
       "A colour-sorting crowd puzzle prototyped in a single session with H5 Game Builder and Level Lab, then taken to a full Google Play release.",
     overview:
-      "Animal Park is a colour-sorting puzzle: cute animal visitors line up at the gates waiting to board a train, but each cart only accepts its matching colour. Tap the gates to move animals forward. If the right cart isn't ready, they wait on a central carousel with limited seats. Fill the carousel with nowhere left to go, and it's a jam.\n\nThis started as a same-day prototype at Kwalee, built with the H5 Game Builder and Level Lab skills I built myself, and went on to become a fully shipped release on Google Play.",
+      "Animal Park is a colour-sorting puzzle: cute animal visitors line up at the gates waiting to board a train, but each cart only accepts its matching colour. Tap the gates to move animals forward. If the right cart isn't ready, they wait on a central carousel with limited seats. Fill the carousel with nowhere left to go, and it's a jam.\n\nThis started as a same-day prototype, built with the H5 Game Builder and Level Lab skills I built myself, and went on to become a fully shipped release on Google Play.",
     howItWorks: [
       { title: "One-line prompt", body: "H5 Game Builder turned the idea into a playable build in one session." },
       { title: "Tune levels", body: "Level Lab generated and balanced the difficulty curve." },
-      { title: "Prove the fun", body: "The prototype was played and validated at Kwalee." },
+      { title: "Prove the fun", body: "The prototype was played and validated." },
       { title: "Ship", body: "Taken forward to a full release on Google Play." },
     ],
     highlights: ["Live on Google Play", "Same-day AI prototype", "Colour-matching sort puzzle", "Carousel jam-avoidance mechanic"],
@@ -169,6 +409,56 @@ export const aiProjects: AiProject[] = [
     image: animalParkCover,
     gallery: [animalParkCover, animalPark1, animalPark2, animalPark3],
     links: [{ label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.pocketspark.animalpark&hl=en" }],
+  },
+  {
+    slug: "color-block-rush",
+    category: "Game",
+    title: "Color Block Rush",
+    kicker: "Sliding block puzzle on a packed board",
+    description:
+      "Slide picture blocks around a packed board to clear the way and collect every item on the list.",
+    overview:
+      "Color Block Rush is a sliding block puzzle. The board is packed with picture blocks and the list at the top shows what to collect. Slide blocks through the gaps to free each target; every move changes what can move next, so a careless slide blocks the piece you need.\n\nIt is built on the H5 prototype framework, so the home screen, level flow, win and fail screens, settings and level editor were in place from the first day and the work went into the mechanic and its feel.",
+    howItWorks: [
+      { title: "Read the list", body: "The icons at the top show which items to collect." },
+      { title: "Slide a block", body: "Blocks move through open cells only." },
+      { title: "Free the target", body: "Clear a path and the item is collected." },
+      { title: "Clear the list", body: "Collect everything to finish the level." },
+    ],
+    highlights: ["Built on the H5 prototype framework", "Own Three.js scene", "Level editor included", "Gameplay ad made with Ad Studio"],
+    stack: ["HTML5", "Three.js"],
+    tags: ["Puzzle", "Sliding Blocks", "Prototype"],
+    status: "Prototype",
+    year: "2026",
+    image: colorBlockRushImg,
+    gallery: [colorBlockRushImg],
+    videos: [{ src: "videos/color-block-rush.mp4", title: "Color Block Rush gameplay" }],
+    links: [],
+  },
+  {
+    slug: "gift-stack",
+    category: "Game",
+    title: "Gift Stack",
+    kicker: "Colour stacking puzzle with a three-slot tray",
+    description:
+      "Tap blocks to build stacks of one colour; a finished stack is wrapped as a gift and lifted off the board by a balloon.",
+    overview:
+      "Gift Stack is a colour stacking puzzle. Blocks sit on a wooden board and a tray at the bottom holds three. Tap blocks to gather one colour into a stack. When a stack is complete it is wrapped as a gift and a balloon carries it away, opening up the board.\n\nThe tray is the pressure: fill it with colours you cannot place and the level is lost.",
+    howItWorks: [
+      { title: "Tap a block", body: "It moves to its colour's stack, or waits in the tray." },
+      { title: "Build the stack", body: "Gather every block of one colour." },
+      { title: "Wrap and lift", body: "A finished stack becomes a gift and a balloon takes it away." },
+      { title: "Mind the tray", body: "Only three slots, so order matters." },
+    ],
+    highlights: ["Three-slot tray as the fail pressure", "Gift and balloon payoff on every stack", "Gameplay ad made with Ad Studio"],
+    stack: ["HTML5", "Three.js"],
+    tags: ["Puzzle", "Colour Sort", "Prototype"],
+    status: "Prototype",
+    year: "2026",
+    image: giftStackImg,
+    gallery: [giftStackImg],
+    videos: [{ src: "videos/gift-stack.mp4", title: "Gift Stack gameplay" }],
+    links: [],
   },
   {
     slug: "aqua-jam",
@@ -193,7 +483,7 @@ export const aiProjects: AiProject[] = [
     stat: { label: "Levels", value: "35" },
     image: aquaJamImg,
     gallery: [aquaJamImg],
-    videos: [{ src: "videos/aqua-jam.mp4", title: "Aqua Jam gameplay" }],
+    videos: [{ src: "videos/aqua-jam.mp4", title: "Aqua Jam gameplay, latest build" }],
     links: [],
   },
   {
@@ -517,7 +807,7 @@ export const aiProjects: AiProject[] = [
     description:
       "Race a car around the curved surface of a miniature world, weaving through village roads to the checkered flag.",
     overview:
-      "Planetation is a driving game set on tiny, fully navigable planets: steer a car around the curved surface of a miniature world, past houses and trees, chasing the checkered flag along winding village roads.\n\nPrototyped at Kwalee with the H5 Game Builder and Level Lab agent skills I built myself. Still in active development.",
+      "Planetation is a driving game set on tiny, fully navigable planets: steer a car around the curved surface of a miniature world, past houses and trees, chasing the checkered flag along winding village roads.\n\nPrototyped with the H5 Game Builder and Level Lab agent skills I built myself. Still in active development.",
     howItWorks: [
       { title: "Prompt", body: "H5 Game Builder produced the first drivable tiny planet." },
       { title: "Courses", body: "Level Lab built the course and level progression." },

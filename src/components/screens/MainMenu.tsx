@@ -95,7 +95,7 @@ const MainMenu = () => {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
               </span>
               <span className="text-xs text-muted-foreground">
-                Krushna Chaudhary · Gameplay Programmer @ Kwalee · Bangalore
+                Krushna Chaudhary · Gameplay Programmer · Bangalore
               </span>
             </motion.div>
 
@@ -116,7 +116,8 @@ const MainMenu = () => {
             <motion.p {...fadeUp(0.75)} className="text-muted-foreground text-lg max-w-xl mb-8 leading-relaxed">
               5+ years shipping mobile games in Unity, from hybrid-casual puzzlers to 5v5 multiplayer combat.
               Now I design multi-agent workflows, MCP tools and agent skills that take a game from one prompt to
-              a playable build.
+              a playable build. I take games from idea to launch, 0 to 100, with full ownership, and have
+              shipped multiple games in the same sprint on target metrics.
             </motion.p>
 
             <motion.div {...fadeUp(0.9)} className="flex flex-wrap gap-3 mb-10">

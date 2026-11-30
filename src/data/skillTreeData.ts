@@ -83,7 +83,7 @@ export const skillTreeData: SkillNode[] = [
     icon: Zap,
     accent: BRANCH_ACCENT.tools,
     requires: ["development"],
-    blurb: "Built an n8n build-distribution pipeline at Kwalee that cut release overhead by 30%.",
+    blurb: "Built an n8n build-distribution pipeline that cut release overhead by 30%.",
   },
   {
     id: "creative-tools",

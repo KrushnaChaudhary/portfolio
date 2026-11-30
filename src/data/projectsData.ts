@@ -43,7 +43,7 @@ import planetation2 from "@/assets/planetation-2.jpg";
 import planetation3 from "@/assets/planetation-3.jpg";
 
 export interface ProjectMeta {
-  studio: "Kwalee" | "Totality Corp";
+  studio: "Studio Title" | "Totality Corp";
   genre: string;
   year: string;
   platforms: ("iOS" | "Android" | "Roblox" | "Web")[];
@@ -107,7 +107,7 @@ The game features a killstreak system similar to Call of Duty, but themed around
   },
   "grid-filler": {
     title: "Grid Filler: Shikaku Tiles",
-    subtitle: "Logic Puzzle Game • Kwalee",
+    subtitle: "Logic Puzzle Game",
     description:
       "A satisfying logic puzzle where players fill grids with perfect rectangles. Built core gameplay, level tools, and meta-systems.",
     image: gridFillerCollage,
@@ -133,7 +133,7 @@ Features 1000+ levels, daily puzzles, competitive leaderboards, and a satisfying
     ],
     gallery: [gridFiller1, gridFiller2, gridFiller3, gridFiller4],
     meta: {
-      studio: "Kwalee",
+      studio: "Studio Title",
       genre: "Logic Puzzle",
       year: "2024",
       platforms: ["iOS"],
@@ -143,7 +143,7 @@ Features 1000+ levels, daily puzzles, competitive leaderboards, and a satisfying
   },
   "puzzles-and-cats": {
     title: "Puzzles & Cats",
-    subtitle: "LiveOps Mobile Game • Kwalee",
+    subtitle: "LiveOps Mobile Game",
     description:
       "A match-3 puzzle game with cat collection mechanics. Built core meta-systems and LiveOps infrastructure.",
     image: puzzlesCatsCollage,
@@ -167,7 +167,7 @@ The game features robust LiveOps infrastructure allowing the team to push conten
     youtubeId: "gnA_2x3F1SU",
     gallery: [puzzlesCats1, puzzlesCats2, puzzlesCats4, puzzlesCats5, puzzlesCats6, puzzlesCats8, puzzlesCats9],
     meta: {
-      studio: "Kwalee",
+      studio: "Studio Title",
       genre: "Match-3 / LiveOps",
       year: "2024",
       platforms: ["Android", "iOS"],
@@ -177,7 +177,7 @@ The game features robust LiveOps infrastructure allowing the team to push conten
   },
   "boarding-rush": {
     title: "Boarding Rush",
-    subtitle: "Live Puzzle Game • Kwalee",
+    subtitle: "Live Puzzle Game",
     description:
       "A satisfying tap puzzle where players sort passengers onto boats. Built dynamic grids, level tools, and full UI/UX.",
     image: boardingRushCollage,
@@ -204,7 +204,7 @@ The game features a relaxing beach theme with smooth animations and cheerful vis
     ],
     gallery: [boardingRush1, boardingRush2, boardingRush3, boardingRush4],
     meta: {
-      studio: "Kwalee",
+      studio: "Studio Title",
       genre: "Sorting Puzzle",
       year: "2024",
       platforms: ["Android"],
@@ -214,7 +214,7 @@ The game features a relaxing beach theme with smooth animations and cheerful vis
   },
   "dominoes-logic": {
     title: "Dominoes Logic",
-    subtitle: "Live Puzzle Game • Kwalee",
+    subtitle: "Live Puzzle Game",
     description:
       "A number puzzle built around domino placement. Built dynamic grids, level tools, and full UI/UX.",
     image: dominoesCollage,
@@ -241,7 +241,7 @@ Each level challenges you to read the grid, plan your moves, and fit the right t
     ],
     gallery: [dominoesStore1, dominoesStore2, dominoesStore3],
     meta: {
-      studio: "Kwalee",
+      studio: "Studio Title",
       genre: "Number Puzzle",
       year: "2024",
       platforms: ["Android"],
@@ -251,7 +251,7 @@ Each level challenges you to read the grid, plan your moves, and fit the right t
   },
   "looper": {
     title: "Looper",
-    subtitle: "Hybrid-Casual Overhaul • Kwalee",
+    subtitle: "Hybrid-Casual Overhaul",
     description:
       "A musical puzzle game with 10Cr+ downloads. Led the transition from Hyper-casual to Hybrid-casual.",
     image: looperCollage,
@@ -277,7 +277,7 @@ With 10Cr+ downloads, the game successfully transitioned from Hyper-casual to Hy
     ],
     gallery: [looperStore1, looperStore2, looperStore3],
     meta: {
-      studio: "Kwalee",
+      studio: "Studio Title",
       genre: "Rhythm Puzzle",
       year: "2024",
       platforms: ["Android"],
@@ -396,9 +396,9 @@ Monster Mayhem is a cooperative PVE game where players fight hordes of zombies w
   },
   "animal-park": {
     title: "Animal Park",
-    subtitle: "H5 Prototype • Kwalee",
+    subtitle: "H5 Prototype",
     description:
-      "A color-sorting crowd puzzle: guide animal visitors onto matching train carts before the waiting carousel jams. Rapid-prototyped at Kwalee using my own H5 Game Builder and Level Lab agent skills, then taken to a full release on Google Play.",
+      "A color-sorting crowd puzzle: guide animal visitors onto matching train carts before the waiting carousel jams. Rapid-prototyped using my own H5 Game Builder and Level Lab agent skills, then taken to a full release on Google Play.",
     image: animalParkCover,
     tags: ["H5 Game Builder", "Level Lab", "Prototype", "Puzzle", "Published"],
     highlights: [
@@ -408,20 +408,20 @@ Monster Mayhem is a cooperative PVE game where players fight hordes of zombies w
       "Built with H5 Game Builder",
     ],
     myRole: [
-      "Rapid-prototyped the game at Kwalee using my own H5 Game Builder and Level Lab agent skills",
+      "Rapid-prototyped the game using my own H5 Game Builder and Level Lab agent skills",
       "Took it from a one-line prompt to a playable build in a single session",
       "Tuned the difficulty curve with Level Lab",
       "Prototype was taken forward to a full release on Google Play",
     ],
     fullDescription: `Animal Park is a color-sorting puzzle: cute animal visitors line up at the gates waiting to board a train, but each cart only accepts its matching color. Tap the gates to move animals forward. If the right cart isn't ready, they wait on a central carousel with limited seats. Fill the carousel with nowhere left to go, and it's a jam.
 
-This started as a same-day prototype at Kwalee, built using the H5 Game Builder and Level Lab skills I built myself, and went on to become a fully shipped release on Google Play.`,
+This started as a same-day prototype, built using the H5 Game Builder and Level Lab skills I built myself, and went on to become a fully shipped release on Google Play.`,
     storeLinks: [
       { platform: "Google Play", url: "https://play.google.com/store/apps/details?id=com.pocketspark.animalpark&hl=en" },
     ],
     gallery: [animalPark1, animalPark2, animalPark3],
     meta: {
-      studio: "Kwalee",
+      studio: "Studio Title",
       genre: "Sorting Puzzle",
       year: "2024",
       platforms: ["Android"],
@@ -431,9 +431,9 @@ This started as a same-day prototype at Kwalee, built using the H5 Game Builder 
   },
   "color-water-trip": {
     title: "Color Water Trip",
-    subtitle: "H5 Prototype • Kwalee",
+    subtitle: "H5 Prototype",
     description:
-      "A color-matching river puzzle: steer boats of colored passengers along a winding waterway and dock each one at its matching color before the docks run out. Prototyped at Kwalee using my own H5 Game Builder and Level Lab agent skills.",
+      "A color-matching river puzzle: steer boats of colored passengers along a winding waterway and dock each one at its matching color before the docks run out. Prototyped using my own H5 Game Builder and Level Lab agent skills.",
     image: colorWaterTripCover,
     tags: ["H5 Game Builder", "Level Lab", "Prototype", "Puzzle", "In Development"],
     highlights: [
@@ -443,17 +443,17 @@ This started as a same-day prototype at Kwalee, built using the H5 Game Builder 
       "Built with H5 Game Builder",
     ],
     myRole: [
-      "Rapid-prototyped the game at Kwalee using my own H5 Game Builder and Level Lab agent skills",
+      "Rapid-prototyped the game using my own H5 Game Builder and Level Lab agent skills",
       "Authored the level set and difficulty ramp using Level Lab's generator",
       "Took it from concept to a playable build quickly",
       "Currently in active development",
     ],
     fullDescription: `Color Water Trip sends boats of colored passengers down a winding river. Guide each boat to the dock matching its passengers' color before space runs out. Misjudge the routing and the river backs up fast.
 
-Prototyped at Kwalee using the H5 Game Builder and Level Lab agent skills I built myself, to go from concept to a playable build quickly. Still in active development.`,
+Prototyped using the H5 Game Builder and Level Lab agent skills I built myself, to go from concept to a playable build quickly. Still in active development.`,
     gallery: [colorWaterTrip1, colorWaterTrip2, colorWaterTrip3],
     meta: {
-      studio: "Kwalee",
+      studio: "Studio Title",
       genre: "Sorting Puzzle",
       year: "2024",
       platforms: ["Web"],
@@ -463,9 +463,9 @@ Prototyped at Kwalee using the H5 Game Builder and Level Lab agent skills I buil
   },
   "planetation": {
     title: "Planetation",
-    subtitle: "H5 Prototype • Kwalee",
+    subtitle: "H5 Prototype",
     description:
-      "A tiny-planet driving game: race a car around the curved surface of a miniature world, weaving through village roads to the checkered flag. Prototyped at Kwalee using my own H5 Game Builder and Level Lab agent skills.",
+      "A tiny-planet driving game: race a car around the curved surface of a miniature world, weaving through village roads to the checkered flag. Prototyped using my own H5 Game Builder and Level Lab agent skills.",
     image: planetation1,
     tags: ["H5 Game Builder", "Level Lab", "Prototype", "Racing", "In Development"],
     highlights: [
@@ -475,17 +475,17 @@ Prototyped at Kwalee using the H5 Game Builder and Level Lab agent skills I buil
       "Built with H5 Game Builder",
     ],
     myRole: [
-      "Rapid-prototyped the game at Kwalee using my own H5 Game Builder and Level Lab agent skills",
+      "Rapid-prototyped the game using my own H5 Game Builder and Level Lab agent skills",
       "Built the course and level progression using Level Lab",
       "Took it from concept to a playable build quickly",
       "Currently in active development",
     ],
     fullDescription: `Planetation is a driving game set on tiny, fully-navigable planets: steer a car around the curved surface of a miniature world, past houses and trees, chasing the checkered flag along winding village roads.
 
-Prototyped at Kwalee using the H5 Game Builder and Level Lab agent skills I built myself. Still in active development.`,
+Prototyped using the H5 Game Builder and Level Lab agent skills I built myself. Still in active development.`,
     gallery: [planetation1, planetation2, planetation3],
     meta: {
-      studio: "Kwalee",
+      studio: "Studio Title",
       genre: "Racing",
       year: "2024",
       platforms: ["Web"],
