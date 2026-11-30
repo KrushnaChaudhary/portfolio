@@ -43,7 +43,7 @@ import planetation2 from "@/assets/planetation-2.jpg";
 import planetation3 from "@/assets/planetation-3.jpg";
 
 export interface ProjectMeta {
-  studio: "Studio Title" | "Totality Corp";
+  studio: "Kwalee" | "Totality Corp";
   genre: string;
   year: string;
   platforms: ("iOS" | "Android" | "Roblox" | "Web")[];
@@ -133,7 +133,7 @@ Features 1000+ levels, daily puzzles, competitive leaderboards, and a satisfying
     ],
     gallery: [gridFiller1, gridFiller2, gridFiller3, gridFiller4],
     meta: {
-      studio: "Studio Title",
+      studio: "Kwalee",
       genre: "Logic Puzzle",
       year: "2024",
       platforms: ["iOS"],
@@ -167,7 +167,7 @@ The game features robust LiveOps infrastructure allowing the team to push conten
     youtubeId: "gnA_2x3F1SU",
     gallery: [puzzlesCats1, puzzlesCats2, puzzlesCats4, puzzlesCats5, puzzlesCats6, puzzlesCats8, puzzlesCats9],
     meta: {
-      studio: "Studio Title",
+      studio: "Kwalee",
       genre: "Match-3 / LiveOps",
       year: "2024",
       platforms: ["Android", "iOS"],
@@ -204,7 +204,7 @@ The game features a relaxing beach theme with smooth animations and cheerful vis
     ],
     gallery: [boardingRush1, boardingRush2, boardingRush3, boardingRush4],
     meta: {
-      studio: "Studio Title",
+      studio: "Kwalee",
       genre: "Sorting Puzzle",
       year: "2024",
       platforms: ["Android"],
@@ -241,7 +241,7 @@ Each level challenges you to read the grid, plan your moves, and fit the right t
     ],
     gallery: [dominoesStore1, dominoesStore2, dominoesStore3],
     meta: {
-      studio: "Studio Title",
+      studio: "Kwalee",
       genre: "Number Puzzle",
       year: "2024",
       platforms: ["Android"],
@@ -277,7 +277,7 @@ With 10Cr+ downloads, the game successfully transitioned from Hyper-casual to Hy
     ],
     gallery: [looperStore1, looperStore2, looperStore3],
     meta: {
-      studio: "Studio Title",
+      studio: "Kwalee",
       genre: "Rhythm Puzzle",
       year: "2024",
       platforms: ["Android"],
@@ -421,7 +421,7 @@ This started as a same-day prototype, built using the H5 Game Builder and Level 
     ],
     gallery: [animalPark1, animalPark2, animalPark3],
     meta: {
-      studio: "Studio Title",
+      studio: "Kwalee",
       genre: "Sorting Puzzle",
       year: "2024",
       platforms: ["Android"],
@@ -453,7 +453,7 @@ This started as a same-day prototype, built using the H5 Game Builder and Level 
 Prototyped using the H5 Game Builder and Level Lab agent skills I built myself, to go from concept to a playable build quickly. Still in active development.`,
     gallery: [colorWaterTrip1, colorWaterTrip2, colorWaterTrip3],
     meta: {
-      studio: "Studio Title",
+      studio: "Kwalee",
       genre: "Sorting Puzzle",
       year: "2024",
       platforms: ["Web"],
@@ -485,7 +485,7 @@ Prototyped using the H5 Game Builder and Level Lab agent skills I built myself, 
 Prototyped using the H5 Game Builder and Level Lab agent skills I built myself. Still in active development.`,
     gallery: [planetation1, planetation2, planetation3],
     meta: {
-      studio: "Studio Title",
+      studio: "Kwalee",
       genre: "Racing",
       year: "2024",
       platforms: ["Web"],

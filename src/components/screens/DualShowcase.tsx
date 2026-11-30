@@ -183,7 +183,7 @@ const studioRow = (p: (typeof projectsList)[number]): GameRow => ({
 
 const isTotality = (p: (typeof projectsList)[number]) => (p.meta?.studio ?? "").startsWith("Totality");
 
-// AI-built games lead, then studio titles, then the earlier Totality work with Rann Bhumi first.
+// AI-built games lead, then Kwalee titles, then the earlier Totality work with Rann Bhumi first.
 const baseGameRows: GameRow[] = [
   ...aiProjects
     .filter((p) => p.category === "Game")
@@ -234,7 +234,7 @@ const GamesColumn = ({ expanded }: { expanded: boolean }) => {
       <ColumnHeader
         icon={Gamepad2}
         title="Games"
-        sub="AI-built games first, then studio titles · H5, Unity, Roblox"
+        sub="AI-built games first, then Kwalee and Totality titles · H5, Unity, Roblox"
         count={gameRows.length}
         accent="bg-primary/10 text-primary"
       />
