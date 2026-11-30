@@ -35,6 +35,7 @@ import giftStackImg from "@/assets/ai/gift-stack.webp";
 import colorBlockRushImg from "@/assets/ai/color-block-rush.webp";
 import gameForgeImg from "@/assets/ai/game-forge.webp";
 import gameIdeasImg from "@/assets/ai/game-ideas.webp";
+import deviceTiersImg from "@/assets/ai/device-tiers.webp";
 import h5KitImg from "@/assets/ai/h5-kit.webp";
 import artDirectorImg from "@/assets/ai/art-director.webp";
 import uiReskinImg from "@/assets/ai/ui-reskin.webp";
@@ -73,16 +74,16 @@ export const aiProjects: AiProject[] = [
     title: "Ad Studio",
     kicker: "Proven ad in, matching game ad out",
     description:
-      "Finds a proven competitor ad, measures it, then records a frame-exact 1080x1920 ad from the real game that matches it.",
+      "Finds a proven competitor ad, measures it, then records a matching frame-exact ad from the real game, and a playable ad in under 10 minutes.",
     overview:
-      "Ad Studio makes user-acquisition video ads for an H5 game. It starts from proof: an ad that is already running well, found through market data or brought by the user. It listens to and measures that ad (length, hook, pace, captions and sound), profiles our game through an adapter, and records a frame-exact take of real gameplay that hits the same numbers.\n\nIt makes four kinds of ad: a clone of one proven ad, a remix with each change reasoned, a cinematic with a generated real-world opening that lands on the game's own first frame, and a bad-player ad using real moves only. A parity check and a fresh-eyes review run before the ad is shown. Every game keeps its own ads, references and store set in one dashboard.",
+      "Ad Studio makes user-acquisition video ads for an H5 game. It starts from proof: an ad that is already running well, found through market data or brought by the user. It listens to and measures that ad (length, hook, pace, captions and sound), profiles our game through an adapter, and records a frame-exact take of real gameplay that hits the same numbers.\n\nIt makes four kinds of ad: a clone of one proven ad, a remix with each change reasoned, a cinematic with a generated real-world opening that lands on the game's own first frame, and a bad-player ad using real moves only. A parity check and a fresh-eyes review run before the ad is shown. Every game keeps its own ads, references and store set in one dashboard.\n\nOnce a video ad is accepted, the same run turns it into a playable ad in under 10 minutes, exported for each ad network. The finished ads below were all made this way, for Jelly Stretch, Color Block Rush, Paint by Logic and Gift Stack.",
     howItWorks: [
       { title: "Scout", body: "Find the closest games and which of their ads keep running." },
       { title: "Measure", body: "Read the reference ad: hook, pace, captions, camera and sound." },
       { title: "Record", body: "Play candidate levels off camera, keep the best, record it frame-exact." },
       { title: "Check", body: "Parity table against the reference, then an independent review." },
     ],
-    highlights: ["4 ad kinds: clone, remix, cinematic, bad player", "Frame-exact 1080x1920 capture", "Parity check against the reference ad", "Subtitles, voice-over and end card from the game's own UI", "Store screenshots on request"],
+    highlights: ["4 ad kinds: clone, remix, cinematic, bad player", "Playable ad from the finished video ad in under 10 minutes", "Frame-exact 1080x1920 capture", "Parity check against the reference ad", "Subtitles, voice-over and end card from the game's own UI", "Store screenshots on request"],
     stack: ["Claude Code", "Cursor", "Node.js", "FFmpeg", "Three.js"],
     tags: ["Agent Skill", "UA Creatives", "Gameplay Capture"],
     status: "Prototype",
@@ -90,7 +91,88 @@ export const aiProjects: AiProject[] = [
     stat: { label: "Ad kinds", value: "4" },
     image: adStudioImg,
     gallery: [adStudioImg],
-    videos: [{ src: "videos/ad-studio.mp4", title: "Ad Studio walkthrough: from a proven ad to a matching game ad" }, { src: "videos/ad-studio-ad-jelly-stretch.mp4", title: "Finished ad: Jelly Stretch, with a generated real-world opening" }, { src: "videos/ad-studio-ad-paint-by-logic.mp4", title: "Finished ad: Paint by Logic gameplay ad" }, { src: "videos/ad-studio-ad-gift-stack.mp4", title: "Finished ad: Gift Stack gameplay ad" }],
+    videos: [{ src: "videos/ad-studio.mp4", title: "Ad Studio walkthrough: from a proven ad to a matching game ad" }, { src: "videos/ad-studio-ad-jelly-stretch.mp4", title: "Finished ad: Jelly Stretch, with a generated real-world opening" }, { src: "videos/ad-studio-ad-paint-by-logic.mp4", title: "Finished ad: Paint by Logic gameplay ad" }, { src: "videos/ad-studio-ad-gift-stack.mp4", title: "Finished ad: Gift Stack gameplay ad" }, { src: "videos/ad-studio-ad-color-block-rush.mp4", title: "Finished ad: Color Block Rush, real-world opening and end card" }, { src: "videos/ad-studio-ad-color-block-rush-2.mp4", title: "Finished ad: Color Block Rush, help-me hook" }, { src: "videos/ad-studio-ad-jelly-stretch-gameplay.mp4", title: "Finished ad: Jelly Stretch gameplay ad with end card" }, { src: "videos/ad-studio-ad-jelly-stretch-remix.mp4", title: "Finished ad: Jelly Stretch remix, the biggest board" }],
+    links: [],
+  },
+  {
+    slug: "level-decoder",
+    category: "Tool",
+    title: "Level Decoder",
+    kicker: "Drop in an APK, read its level design",
+    description:
+      "Decodes a mobile game's APK into every level, the difficulty curve, mechanic reveals, ad pacing and A/B level sets.",
+    overview:
+      "Level Decoder reads a mobile game's package (Unity, H5 web-wrapped, Godot or Flutter) and lays out its level design in a dashboard. It is static analysis only and never runs the game.\n\nInstead of playing 400 levels by hand, you get all of them in one view: the difficulty curve, the level where each new mechanic arrives, the first-time experience step by step, when ads start and how they are paced, and every A/B level set shipped inside the build. Versions can be compared to see which levels changed and whether they got harder or easier.",
+    howItWorks: [
+      { title: "Drop an APK", body: "APK, XAPK or APKS. Analysis runs locally and never executes the game." },
+      { title: "Decode", body: "Unpack, read the game's files and rebuild every level." },
+      { title: "Read", body: "Difficulty curve, mechanic reveals, boosters, features and ad pacing on one timeline." },
+      { title: "Compare", body: "Diff two versions or A/B level sets level by level." },
+    ],
+    highlights: ["400 levels decoded in the demo", "Under 1 minute from APK to dashboard", "Unity and H5 web-wrapped games", "Finds A/B level sets inside one build", "Version-to-version difficulty diff"],
+    stack: ["Claude Code", "Cursor", "Python"],
+    tags: ["Agent Skill", "Level Design", "Market Research"],
+    status: "Prototype",
+    year: "2026",
+    stat: { label: "APK to dashboard", value: "<1 min" },
+    image: levelDecoderImg,
+    gallery: [levelDecoderImg],
+    videos: [{ src: "videos/level-decoder.mp4", title: "Level Decoder walkthrough: decoding 400 levels from a game's APK" }],
+    links: [],
+  },
+  {
+    slug: "h5-game-builder",
+    category: "Tool",
+    title: "H5 Game Builder",
+    kicker: "Prompt in, playable game out",
+    description:
+      "Seven specialist agents turn a one-line prompt into a mobile-first HTML5 game. Nothing ships until it clears the verify gate.",
+    overview:
+      "H5 Game Builder is an installable agent skill for Claude Code, Cursor and GitHub Copilot CLI. Give it \"make me a runner where you dodge cars\" and it produces a working, mobile-first game in a single self-contained .html file, with 2D Phaser or 3D Three.js gameplay, art, audio and levels inlined.\n\nIt is not one big chatbot. A main agent plans the build, then dispatches specialists for the parts that need their own judgment, and gates the result before calling it done. It uses your own art if you have it, or sources it otherwise, and lets you pick a palette and font pairing or picks one for you.\n\nIt pairs with Level Lab for difficulty-tuned levels. I've used it to prototype real games solo, including Animal Park, which went on to ship on Google Play.",
+    howItWorks: [
+      { title: "Build (4 agents, parallel)", body: "Orchestrator, art director, level designer and asset prep." },
+      { title: "Verify (2 agents)", body: "A fast smoke check, then a QA tester that actually plays the build in a browser." },
+      { title: "Fix", body: "A bug fixer patches against a 45-bug catalog and loops back to verify." },
+      { title: "Ship", body: "Only a build that passes the lint gate and QA verdict is called done." },
+    ],
+    highlights: ["7 specialist agents", "Single .html output", "Lint gate + browser QA", "45-bug fix catalog", "Phaser 2D or Three.js 3D", "Published on npm"],
+    stack: ["Claude Code", "Cursor", "Copilot CLI", "Phaser", "Three.js", "Node.js"],
+    tags: ["Agent Skill", "Phaser", "Three.js"],
+    status: "Open Source",
+    year: "2026",
+    stat: { label: "Specialist agents", value: "7" },
+    image: h5Agents,
+    gallery: [h5Agents, h5Pipeline],
+    links: [
+      { label: "Website", url: "https://krushnachaudhary.github.io/h5-game-builder-skill/" },
+      { label: "GitHub", url: "https://github.com/KrushnaChaudhary/h5-game-builder-skill" },
+      { label: "npm", url: "https://www.npmjs.com/package/@krackzzz/h5-game-builder" },
+    ],
+  },
+  {
+    slug: "h5-prototype-framework",
+    category: "Tool",
+    title: "H5 Prototype Framework",
+    kicker: "A working base for every new prototype",
+    description:
+      "A shared H5 game template with the full game flow and plug-in meta systems, so each prototype starts from a working base.",
+    overview:
+      "A framework we built so that a new H5 prototype starts with everything except its core mechanic already working. It ships the splash and home screens, saved level progress, level complete and level failed flows, settings with music, sound and haptics, hooks for ads and analytics, a debug menu and a universal level editor.\n\nA game-feel engine offers seven feels at three intensities, and every feature is built in the chosen feel. Meta systems plug in as modules: boosters, a reward progress bar, and event popups such as a spin wheel, win streak, daily puzzle, daily reward and leaderboard. Setup runs through the agent on the first message and removes everything the game does not use.",
+    howItWorks: [
+      { title: "Set up", body: "Pick 2D or 3D, game feel, intensity, UI style and modules; unused parts are removed." },
+      { title: "Build the mechanic", body: "Only the core loop is new; the flow around it already works." },
+      { title: "Plug in metas", body: "Boosters, reward bar and event popups are added as modules." },
+      { title: "Ship a build", body: "One command packs levels and art into a shareable build." },
+    ],
+    highlights: ["Full game flow out of the box", "7 game feels at 3 intensities", "Plug-in meta modules and event popups", "Ads and analytics hooks", "Universal level editor", "60 fps with a 30 fps fallback"],
+    stack: ["HTML5", "Three.js", "JavaScript"],
+    tags: ["Framework", "Meta Systems", "Rapid Prototyping"],
+    status: "Prototype",
+    year: "2026",
+    stat: { label: "Game feels", value: "7" },
+    image: h5FrameworkImg,
+    gallery: [h5FrameworkImg],
+    videos: [{ src: "videos/h5-framework.mp4", title: "The framework's built-in flow: home, tutorial, play, win, settings and fail" }, { src: "videos/color-block-rush.mp4", title: "Color Block Rush, a game built on the framework" }],
     links: [],
   },
   {
@@ -198,6 +280,31 @@ export const aiProjects: AiProject[] = [
     image: adStudioPlayableImg,
     gallery: [adStudioPlayableImg],
     videos: [{ src: "videos/ad-studio-playable.mp4", title: "Ad Studio turning a finished video ad into a playable ad" }],
+    links: [],
+  },
+  {
+    slug: "device-tiers",
+    category: "Tool",
+    title: "Device Tiers",
+    kicker: "One build, three quality levels, chosen per phone",
+    description:
+      "A profiling and tiering tool that classifies each phone as low, mid or high and runs the game at the quality that phone can hold.",
+    overview:
+      "Device Tiers is a tool I built to keep games fast on every phone, including low-end Android. At load it reads the device's GPU and sorts it into one of three tiers: high is the authored look for flagship and upper-mid GPUs, mid is for mainstream phones, and low is for budget GPUs. Each tier sets its own render resolution cap and the game picks effects, shadows and counts per tier from one line of code.\n\nIt also profiles while the game runs. A frame-time monitor starts with gameplay and steps the game down one tier when the median frame goes over 25 ms. A step-down expires after three days, so one slow session does not pin a capable phone to low quality forever. A small on-device readout shows the tier and frame rate, and any tier can be forced for testing.",
+    howItWorks: [
+      { title: "Classify", body: "Read the GPU at load and sort the phone into low, mid or high." },
+      { title: "Apply", body: "Cap render resolution per tier and pick each effect's value for that tier." },
+      { title: "Monitor", body: "Watch frame time during play and step down a tier if it runs slow." },
+      { title: "Verify", body: "On-device readout of tier and fps, with a forced tier for testing." },
+    ],
+    highlights: ["3 quality tiers from one build", "GPU classification at load", "Runtime step-down when the median frame passes 25 ms", "Per-tier render resolution caps", "On-device tier and fps readout", "Used across five H5 games"],
+    stack: ["JavaScript", "WebGL", "Three.js"],
+    tags: ["Performance", "Profiling", "Low-end Android"],
+    status: "Prototype",
+    year: "2026",
+    stat: { label: "Quality tiers", value: "3" },
+    image: deviceTiersImg,
+    gallery: [deviceTiersImg],
     links: [],
   },
   {
@@ -409,14 +516,14 @@ export const aiProjects: AiProject[] = [
     title: "Color Block Rush",
     kicker: "Sliding block puzzle on a packed board",
     description:
-      "Slide picture blocks around a packed board to clear the way and collect every item on the list.",
+      "Slide blocks around a packed board to join the two halves of each picture and complete every item on the list.",
     overview:
-      "Color Block Rush is a sliding block puzzle. The board is packed with picture blocks and the list at the top shows what to collect. Slide blocks through the gaps to free each target; every move changes what can move next, so a careless slide blocks the piece you need.\n\nIt is built on the H5 prototype framework, so the home screen, level flow, win and fail screens, settings and level editor were in place from the first day and the work went into the mechanic and its feel.",
+      "Color Block Rush is a sliding block puzzle. The board is packed with blocks that each carry half of a picture, and the list at the top shows which pictures to complete. Slide blocks through the gaps to bring two matching halves together; every move changes what can move next, so a careless slide blocks the piece you need.\n\nIt is built on the H5 prototype framework, so the home screen, level flow, win and fail screens, settings and level editor were in place from the first day and the work went into the mechanic and its feel.",
     howItWorks: [
-      { title: "Read the list", body: "The icons at the top show which items to collect." },
+      { title: "Read the list", body: "The icons at the top show which pictures to complete." },
       { title: "Slide a block", body: "Blocks move through open cells only." },
-      { title: "Free the target", body: "Clear a path and the item is collected." },
-      { title: "Clear the list", body: "Collect everything to finish the level." },
+      { title: "Join the halves", body: "Bring two matching halves together and the picture is completed." },
+      { title: "Clear the list", body: "Complete every picture to finish the level." },
     ],
     highlights: ["Built on the H5 prototype framework", "Own Three.js scene", "Level editor included", "Gameplay ad made with Ad Studio"],
     stack: ["HTML5", "Three.js"],

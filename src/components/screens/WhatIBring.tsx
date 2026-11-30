@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Bot, Clapperboard, Layers, Rocket, ScanSearch, Timer } from "lucide-react";
+import { ArrowUpRight, Bot, Clapperboard, Gauge, Layers, Rocket, Timer } from "lucide-react";
 
 const POINTS = [
   {
@@ -34,16 +34,16 @@ const POINTS = [
   {
     icon: Clapperboard,
     title: "UA creatives and playable ads",
-    body: "Ad Studio records a frame-exact ad from the real game to match a proven one, then turns it into a playable for 11 ad networks.",
+    body: "Ad Studio records a frame-exact ad from the real game to match a proven one, then turns it into a playable ad in under 10 minutes.",
     to: "/ai/ad-studio",
     cta: "Ad Studio",
   },
   {
-    icon: ScanSearch,
-    title: "Market reading built into the workflow",
-    body: "Level Decoder lays out a competitor's levels, difficulty curve, ad pacing and A/B sets from its APK in under a minute.",
-    to: "/ai/level-decoder",
-    cta: "Level Decoder",
+    icon: Gauge,
+    title: "Fast on low-end phones",
+    body: "I built a profiling tool that sorts each phone into a low, mid or high quality tier and steps down automatically if frames run slow.",
+    to: "/ai/device-tiers",
+    cta: "Device Tiers",
   },
 ];
 

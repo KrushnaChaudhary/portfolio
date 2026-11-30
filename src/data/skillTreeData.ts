@@ -1,4 +1,4 @@
-import { LucideIcon, Gamepad2, Network, Wrench, Cpu, Palette, Zap, Bot, Globe } from "lucide-react";
+import { LucideIcon, Gamepad2, Network, Wrench, Cpu, Palette, Zap, Bot, Globe, Gauge, BarChart3 } from "lucide-react";
 import { Accent } from "@/lib/accents";
 
 export type SkillBranch = "engine" | "systems" | "tools";
@@ -83,6 +83,32 @@ export const skillTreeData: SkillNode[] = [
     requires: ["game-engines"],
     blurb: "Enemy AI and wave systems, class-based combat, and custom physics for ball-roll gameplay.",
     relatedSlugs: ["monster-mayhem", "rann-bhumi", "mini-golf"],
+  },
+  {
+    id: "performance",
+    label: "Performance & Profiling",
+    branch: "systems",
+    tier: 3,
+    level: 4,
+    items: ["Unity Profiler", "Batching", "Memory management", "Device quality tiers", "Frame-time monitoring"],
+    icon: Gauge,
+    accent: BRANCH_ACCENT.systems,
+    requires: ["game-engines"],
+    blurb: "Held 60 FPS on mid-range devices, and built a tool that sorts phones into low, mid and high quality tiers.",
+    relatedSlugs: ["rann-bhumi", "monster-mayhem"],
+  },
+  {
+    id: "liveops-data",
+    label: "LiveOps & Data",
+    branch: "systems",
+    tier: 4,
+    level: 4,
+    items: ["Remote config", "Analytics", "Shops & economy", "FTUE"],
+    icon: BarChart3,
+    accent: BRANCH_ACCENT.systems,
+    requires: ["core-systems"],
+    blurb: "Remote-configurable LiveOps data for content updates without a new build, plus analytics integration.",
+    relatedSlugs: ["puzzles-and-cats", "dominoes-logic", "looper"],
   },
   {
     id: "development",

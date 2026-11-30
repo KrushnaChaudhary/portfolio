@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowDown, Bot, Gamepad2, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, Bot, FileText, Gamepad2, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import { projectsList } from "@/data/projectsData";
 import { aiProjects } from "@/data/aiProjectsData";
 import { Aurora, Float, Magnetic, RevealWords, Tilt, useExitParallax } from "@/components/fx/Motion";
@@ -134,6 +134,16 @@ const MainMenu = () => {
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-display text-sm tracking-wider border border-border-strong bg-surface-1/50 backdrop-blur text-foreground hover:border-primary hover:text-primary transition-colors"
                 >
                   <Mail className="w-4 h-4" /> HIRE ME
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href={`${import.meta.env.BASE_URL}Krushna_Chaudhary_Resume.pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-display text-sm tracking-wider border border-border-strong bg-surface-1/50 backdrop-blur text-foreground hover:border-primary hover:text-primary transition-colors"
+                >
+                  <FileText className="w-4 h-4" /> RÉSUMÉ
                 </a>
               </Magnetic>
               <Magnetic strength={0.4}>
