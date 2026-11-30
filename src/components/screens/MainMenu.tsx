@@ -6,15 +6,15 @@ import { aiProjects } from "@/data/aiProjectsData";
 import { Aurora, Float, Magnetic, RevealWords, Tilt, useExitParallax } from "@/components/fx/Motion";
 
 const STATS = [
-  { label: "Game titles", value: String(projectsList.length) },
-  { label: "AI projects", value: String(aiProjects.length) },
+  { label: "Games", value: String(projectsList.length + aiProjects.filter((p) => p.category === "Game").length) },
+  { label: "AI tools", value: String(aiProjects.filter((p) => p.category !== "Game").length) },
   { label: "Studios", value: "2" },
   { label: "Years shipping", value: "5+" },
 ];
 
 const STACK = ["Unity", "C#", "Unreal 5", "Three.js", "Phaser", "MCP", "Claude Code", "Codex", "Cursor", "Photon", "Roblox", "Multi-Agent"];
 
-const featuredGame = projectsList.find((p) => p.slug === "rann-bhumi") ?? projectsList[0];
+const featuredGame = aiProjects.find((p) => p.slug === "aqua-jam") ?? aiProjects[0];
 const featuredAi = aiProjects[0];
 
 const fadeUp = (delay: number) => ({
@@ -193,7 +193,7 @@ const MainMenu = () => {
               <Float amp={7} duration={7} className="w-[88%]">
                 <Tilt className="aspect-video lg:-rotate-1">
                   <TrackCard
-                    to={`/project/${featuredGame.slug}`}
+                    to={`/ai/${featuredGame.slug}`}
                     image={featuredGame.image}
                     label="Games"
                     title={featuredGame.title}

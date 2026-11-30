@@ -31,15 +31,17 @@ const ai = (slug: string, className: string): Tile => {
   return { to: `/ai/${slug}`, image: p.image, title: p.title, kicker: p.kicker, kind: "ai", className };
 };
 
-// Bento of the most visually striking work, alternating games and AI builds.
+// Bento led by the latest AI-built games and the agent skills behind them.
+const aiGame = (slug: string, className: string): Tile => ({ ...ai(slug, className), kind: "game" });
+
 const TILES: Tile[] = [
   ai("ad-studio", "md:col-span-4 md:row-span-2"),
-  game("rann-bhumi", "md:col-span-2"),
-  ai("break-my-game", "md:col-span-2 md:row-span-2"),
-  game("monster-mayhem", "md:col-span-2"),
-  ai("ue-metahuman-crowd", "md:col-span-2"),
-  ai("sushi-stampede", "md:col-span-2"),
-  ai("mosslight", "md:col-span-4"),
+  aiGame("aqua-jam", "md:col-span-2"),
+  ai("level-decoder", "md:col-span-2 md:row-span-2"),
+  aiGame("color-block-rush", "md:col-span-2"),
+  aiGame("lift-off", "md:col-span-2"),
+  aiGame("paint-by-logic", "md:col-span-2"),
+  ai("h5-game-builder", "md:col-span-4"),
 ];
 
 const FeaturedStrip = () => (
